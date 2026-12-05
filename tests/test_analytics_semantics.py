@@ -18,23 +18,22 @@ def ga_source() -> str:
 
 
 def record_success_block(source: str) -> str:
-    match = re.search(r"function recordFormSubmitSuccess[\s\S]*?^  \}", source, re.MULTILINE)
+    match = re.search(r"function recordBookingProviderReturn[\s\S]*?^  \}", source, re.MULTILINE)
     if not match:
-        raise AssertionError("recordFormSubmitSuccess block not found")
+        raise AssertionError("recordBookingProviderReturn block not found")
     return match.group(0)
 
 
 class AnalyticsSemanticsTests(unittest.TestCase):
     def test_case_1_homepage_load_no_lead_events(self) -> None:
         source = ga_source()
-        top_level = source.split("function recordFormSubmitSuccess")[0]
         for event in ("booking_submit", "generate_lead"):
-            self.assertNotIn(f'send("{event}"', top_level, f"{event} must not fire outside success handler")
+            self.assertNotIn(f'"{event}"', source, f"{event} must not be emitted by browser code")
 
     def test_case_2_appointments_booking_view_once_no_submit(self) -> None:
         source = ga_source()
         self.assertIn("woa_booking_view_session", source)
-        top_level = source.split("function recordFormSubmitSuccess")[0]
+        top_level = source.split("function recordBookingProviderReturn")[0]
         self.assertNotIn('send("booking_submit"', top_level)
 
     def test_case_3_book_cta_booking_start_not_submit(self) -> None:
@@ -54,17 +53,23 @@ class AnalyticsSemanticsTests(unittest.TestCase):
         self.assertNotIn('send("booking_submit"', block)
         self.assertNotIn('send("generate_lead"', block)
 
-    def test_case_5_success_handler_fires_booking_submit_once(self) -> None:
+    def test_case_5_provider_return_is_a_diagnostic_not_a_lead(self) -> None:
         block = record_success_block(ga_source())
-        self.assertEqual(block.count('send("booking_submit"'), 1)
-        self.assertIn('"generate_lead"', block)
-        self.assertEqual(block.count('"generate_lead"'), 1)
-        self.assertIn("woa_generate_lead_", block)
+        self.assertEqual(block.count('send("booking_provider_return"'), 1)
+        self.assertNotIn('"booking_submit"', block)
+        self.assertNotIn('"generate_lead"', block)
+        self.assertIn("woa_booking_provider_return_", block)
         self.assertIn("event_id", block)
         self.assertIn("form_name", block)
-        self.assertIn("lead_type", block)
         self.assertNotIn("allowRepeat: true", block)
-        self.assertNotIn('send("form_submit_success"', block)
+
+    def test_redirect_diagnostic_requires_a_recent_matching_attempt(self) -> None:
+        source = ga_source()
+        self.assertIn('storageSet("woa_booking_pending_" + serviceFromFormId(id), String(now()))', source)
+        self.assertIn('var pendingKey = "woa_booking_pending_" + sent;', source)
+        self.assertIn('storageSet(pendingKey, "");', source)
+        self.assertIn('if (pendingAt > 0 && now() - pendingAt >= 0 && now() - pendingAt <= 15 * 60 * 1000)', source)
+        self.assertIn('var redirectSubmissionId = "formsubmit_redirect_" + sent + "_" + pendingAt;', source)
 
     def test_case_6_phone_click_once_pattern(self) -> None:
         source = ga_source()
