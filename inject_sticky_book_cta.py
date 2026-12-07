@@ -154,8 +154,18 @@ def strip_legacy_mobile_bar(html: str) -> str:
 def inject(html: str, path: Path | None = None) -> str:
     html = strip_legacy_mobile_bar(html)
     html = STICKY_CSS_RE.sub("", html)
+    # Keep the homepage's editorial piercing offer rather than replacing it
+    # with the generic booking CTA during every production build.
+    custom_home_link = None
+    if path == ROOT / "home_work_of_art_tattoo_piercing" / "code.html":
+        for match in STICKY_LINK_RE.finditer(html):
+            opening_tag = match.group(0).split(">", 1)[0]
+            classes = re.search(r'\bclass="([^"]*)"', opening_tag)
+            if classes and "woa-piercing-float" in classes.group(1).split():
+                custom_home_link = match.group(0).rstrip()
+                break
     html = STICKY_LINK_RE.sub("", html)
-    sticky_link = sticky_link_for_path(path)
+    sticky_link = custom_home_link or sticky_link_for_path(path)
     if "</head>" in html:
         html = html.replace("</head>", STICKY_CSS + "\n</head>", 1)
     html = html.replace("</body>", sticky_link + "\n</body>", 1)
