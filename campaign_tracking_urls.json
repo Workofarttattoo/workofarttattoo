@@ -1,0 +1,21 @@
+{
+  "updated_utc": "2026-12-20T18:00:00Z",
+  "purpose": "Canonical destination URLs for Work of Art paid, organic, newsletter, and partner campaigns. Use the exact URL matching the creative so GA4 can distinguish traffic sources.",
+  "rules": {
+    "paid_social_medium": "paid_social",
+    "organic_social_medium": "organic_social",
+    "newsletter_medium": "newsletter",
+    "referral_medium": "referral",
+    "note": "These links improve attribution only. GA4 events are not authoritative bookings; delivered Gmail/FormSubmit messages remain the lead source of truth."
+  },
+  "links": {
+    "instagram_paid_piercing_katie": "https://www.workofarttattoo.com/appointments/?utm_source=instagram&utm_medium=paid_social&utm_campaign=katie_piercing_daily_deals_dec2026&utm_content=primary_ad",
+    "facebook_paid_piercing_katie": "https://www.workofarttattoo.com/appointments/?utm_source=facebook&utm_medium=paid_social&utm_campaign=katie_piercing_daily_deals_dec2026&utm_content=primary_ad",
+    "instagram_paid_tattoo_teralyn": "https://www.workofarttattoo.com/appointments/?utm_source=instagram&utm_medium=paid_social&utm_campaign=teralyn_tattoo_dec2026&utm_content=primary_ad",
+    "facebook_paid_tattoo_teralyn": "https://www.workofarttattoo.com/appointments/?utm_source=facebook&utm_medium=paid_social&utm_campaign=teralyn_tattoo_dec2026&utm_content=primary_ad",
+    "instagram_organic_profile": "https://www.workofarttattoo.com/start_here/?utm_source=instagram&utm_medium=organic_social&utm_campaign=profile_link&utm_content=bio",
+    "facebook_organic_profile": "https://www.workofarttattoo.com/start_here/?utm_source=facebook&utm_medium=organic_social&utm_campaign=profile_link&utm_content=page",
+    "vegas_local_second_chance_feature": "https://www.workofarttattoo.com/second-chance-ink/?utm_source=vegas_local&utm_medium=newsletter&utm_campaign=second_chance_ink_oct2026&utm_content=feature",
+    "partner_second_chance_referral": "https://www.workofarttattoo.com/second-chance-ink/?utm_source=partner&utm_medium=referral&utm_campaign=second_chance_ink&utm_content=partner_name"
+  }
+}
