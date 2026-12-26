@@ -215,6 +215,11 @@ jobs:
                   raise SystemExit(crawl_name + ' no longer points at the GEO hub')
 
           home = Path('index.html').read_text(encoding='utf-8', errors='replace')
+          home_soup = BeautifulSoup(home, 'html.parser')
+          if home_soup.select_one('a.woa-piercing-float, a[data-woa-sticky-book]'):
+              raise SystemExit('Homepage floating promotion or CTA was regenerated')
+          if not home_soup.select_one('a[href="/appointments/"]'):
+              raise SystemExit('Homepage missing ordinary appointment link')
           if '/artists/teralyn/' not in home:
               raise SystemExit('Homepage missing Teralyn navigation link')
           if not all(name in home for name in ('Joshua Cole', 'Katelyn Cole', 'Teralyn')):
@@ -443,6 +448,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import os, time, urllib.request
+          from bs4 import BeautifulSoup
 
           base = 'https://www.workofarttattoo.com'
           expected = os.environ['GITHUB_SHA']
@@ -493,6 +499,11 @@ jobs:
                       if needle and needle.lower() not in body.lower():
                           failures.append(f'{path} missing {needle!r}')
                       if path == '/':
+                          live_home = BeautifulSoup(body, 'html.parser')
+                          if live_home.select_one('a.woa-piercing-float, a[data-woa-sticky-book]'):
+                              failures.append('/ still has floating promotion or CTA')
+                          if not live_home.select_one('a[href="/appointments/"]'):
+                              failures.append('/ missing ordinary appointment link')
                           if 'Teralyn' not in body:
                               failures.append('/ missing Teralyn')
                           if 'Email us now' not in body or 'data-woa-email-us' not in body:
