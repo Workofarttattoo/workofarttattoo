@@ -1,7 +1,7 @@
 <!-- WOA_BOOKING_FORMS_START -->
 <div class="rounded-lg border border-outline-variant bg-surface-container-high/80 p-6 md:p-10 mt-10" id="woa-booking-app">
-<p class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Request an appointment</p>
-<p class="font-body-md text-on-surface-variant mt-2">Choose <strong class="text-on-surface">Tattoo</strong> or <strong class="text-on-surface">Piercing</strong> — send a tattoo request or book a piercing directly with Katelyn.</p>
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Choose your service</p>
+<p class="font-body-md text-on-surface-variant mt-2">Choose <strong class="text-on-surface">Tattoo</strong> or <strong class="text-on-surface">Piercing</strong> — book directly with your artist or piercer.</p>
 <div class="hidden mt-4 rounded-sm border border-secondary/40 bg-secondary/10 px-4 py-3 text-sm text-on-surface" id="woa-booking-thanks" role="status"></div>
 <div aria-label="Service type" class="flex flex-wrap gap-3 mt-6" role="tablist">
 <button aria-selected="true" class="px-6 py-3 min-h-[48px] font-label-caps text-label-caps uppercase tracking-widest border-2 rounded-sm transition-all bg-secondary text-on-secondary border-secondary" data-woa-service-tab="tattoo" role="tab" type="button">Tattoo</button>
@@ -10,31 +10,18 @@
 <div class="hidden mt-4 rounded-sm border border-outline-variant/40 bg-background px-4 py-3 text-sm" hidden="" id="woa-booking-status" role="status"></div>
 <!-- Tattoo -->
 <div class="mt-8" data-woa-service-panel="tattoo" id="woa-panel-tattoo" role="tabpanel">
-<form action="https://formsubmit.co/thewhiteknight702@gmail.com" class="space-y-5" id="woa-form-tattoo" method="POST">
-<input name="_subject" type="hidden" value="[Tattoo] Appointment request — Work of Art"/>
-<input name="_captcha" type="hidden" value="false"/>
-<input name="_template" type="hidden" value="table"/>
-<input name="_next" type="hidden" value="https://www.workofarttattoo.com/appointments/?sent=tattoo"/>
-<input name="service_type" type="hidden" value="tattoo"/>
-<input autocomplete="off" class="hidden" name="_woa_hp" tabindex="-1" type="text"/>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-<label class="block space-y-2" for="woa-tattoo-full-name"><span class="font-label-caps text-[11px] uppercase tracking-widest text-on-surface-variant">Full name *</span><input class="w-full bg-background border border-outline-variant px-4 py-3 text-on-surface rounded-sm focus:border-secondary outline-none" name="full_name" required="" type="text"/ id="woa-tattoo-full-name" autocomplete="name"></label>
-<label class="block space-y-2" for="woa-tattoo-email"><span class="font-label-caps text-[11px] uppercase tracking-widest text-on-surface-variant">Email *</span><input class="w-full bg-background border border-outline-variant px-4 py-3 text-on-surface rounded-sm focus:border-secondary outline-none" name="email" required="" type="email"/ id="woa-tattoo-email" autocomplete="email"></label>
-<label class="block space-y-2" for="woa-tattoo-phone"><span class="font-label-caps text-[11px] uppercase tracking-widest text-on-surface-variant">Phone *</span><input class="w-full bg-background border border-outline-variant px-4 py-3 text-on-surface rounded-sm focus:border-secondary outline-none" name="phone" required="" type="tel"/ id="woa-tattoo-phone" autocomplete="tel"></label>
-<label class="block space-y-2" for="woa-tattoo-preferred-contact"><span class="font-label-caps text-[11px] uppercase tracking-widest text-on-surface-variant">Preferred contact</span><select class="w-full bg-background border border-outline-variant px-4 py-3 text-on-surface rounded-sm focus:border-secondary outline-none" name="preferred_contact" id="woa-tattoo-preferred-contact"><option value="phone">Phone</option><option value="text">Text</option><option value="email">Email</option></select></label>
+<div class="space-y-5" id="woa-form-tattoo" style="scroll-margin-top:104px">
+<aside aria-labelledby="woa-tattoo-booking-heading" style="margin:0 0 24px;padding:22px;border:1px solid #c5a04f;border-radius:10px;background:#171511;color:#f8e7bb;line-height:1.6">
+<p style="color:#ffe088;font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase">Custom tattoo appointments</p>
+<h2 id="woa-tattoo-booking-heading" style="font-size:1.5rem;font-weight:700;margin:6px 0 12px">Book directly with Joshua Cole</h2>
+<p>Plan your custom tattoo, realism piece, cover-up or large-scale project. Choose an available session and secure your appointment through Joshua’s booking system.</p>
+<p style="margin-top:12px">A $150 non-refundable deposit secures your booking and goes toward your tattoo total. Larger projects may require additional time.</p>
+<div class="mt-6 text-center" style="margin-top:24px;text-align:center">
+<a aria-label="Book now with Joshua Cole" class="gold-glow transition-all inline-flex items-center justify-center px-10 py-4 min-h-[56px] font-label-caps text-label-caps uppercase tracking-widest rounded-sm" data-woa-direct-booking="tattoo" href="https://jim.com/a/joshua-hendricks-cole" style="display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:56px;width:100%;max-width:420px;padding:14px 28px;border:1px solid #ffe088;border-radius:8px;background:linear-gradient(135deg,#ffe088,#c5a04f);color:#171511;font-weight:800;letter-spacing:.13em;text-decoration:none;box-shadow:0 0 20px rgba(229,182,75,.52),0 0 36px rgba(229,182,75,.2)">Book Now</a>
 </div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-<label class="block space-y-2" for="woa-tattoo-request-type"><span class="font-label-caps text-[11px] uppercase tracking-widest text-on-surface-variant">Request type *</span><select class="w-full bg-background border border-outline-variant px-4 py-3 text-on-surface rounded-sm focus:border-secondary outline-none" name="tattoo_request_type" required="" id="woa-tattoo-request-type"><option value="consultation">Consultation (new tattoo)</option><option value="cover-up">Cover-up</option><option value="touch-up">Touch-up / rework</option><option value="walk-in">Walk-in (subject to availability)</option><option value="large-scale">Large-scale / sleeve project</option></select></label>
-<label class="block space-y-2" for="woa-tattoo-preferred-artist"><span class="font-label-caps text-[11px] uppercase tracking-widest text-on-surface-variant">Preferred artist</span><select class="w-full bg-background border border-outline-variant px-4 py-3 text-on-surface rounded-sm focus:border-secondary outline-none" name="preferred_artist" id="woa-tattoo-preferred-artist"><option value="no preference">No preference</option><option value="Joshua Cole">Joshua Cole</option></select></label>
-<label class="block space-y-2" for="woa-tattoo-placement"><span class="font-label-caps text-[11px] uppercase tracking-widest text-on-surface-variant">Placement on body</span><input class="w-full bg-background border border-outline-variant px-4 py-3 text-on-surface rounded-sm focus:border-secondary outline-none" name="placement" placeholder="e.g. outer forearm, upper back" type="text"/ id="woa-tattoo-placement"></label>
-<label class="block space-y-2" for="woa-tattoo-size"><span class="font-label-caps text-[11px] uppercase tracking-widest text-on-surface-variant">Approximate size</span><input class="w-full bg-background border border-outline-variant px-4 py-3 text-on-surface rounded-sm focus:border-secondary outline-none" name="tattoo_size" placeholder="e.g. palm-sized, half sleeve" type="text"/ id="woa-tattoo-size"></label>
+<p style="margin-top:18px;font-size:.9rem">For a consultation or to book with Teralyn, <a href="tel:+17252241240" style="color:#ffe088;text-decoration:underline">call the studio</a>.</p>
+</aside>
 </div>
-<label class="block space-y-2" for="woa-tattoo-description"><span class="font-label-caps text-[11px] uppercase tracking-widest text-on-surface-variant">Describe your idea *</span><textarea class="w-full bg-background border border-outline-variant px-4 py-3 text-on-surface rounded-sm focus:border-secondary outline-none min-h-[120px]" name="description" required="" id="woa-tattoo-description"></textarea></label>
-<label class="block space-y-2" for="woa-tattoo-reference-links"><span class="font-label-caps text-[11px] uppercase tracking-widest text-on-surface-variant">Reference links (optional)</span><textarea class="w-full bg-background border border-outline-variant px-4 py-3 text-on-surface rounded-sm focus:border-secondary outline-none min-h-[72px]" name="reference_links" id="woa-tattoo-reference-links"></textarea></label>
-<label class="block space-y-2" for="woa-tattoo-timeline"><span class="font-label-caps text-[11px] uppercase tracking-widest text-on-surface-variant">Timeline / availability</span><input class="w-full bg-background border border-outline-variant px-4 py-3 text-on-surface rounded-sm focus:border-secondary outline-none" name="timeline" type="text"/ id="woa-tattoo-timeline"></label>
-<label class="flex items-start gap-3 cursor-pointer" for="woa-tattoo-age-confirm"><input class="mt-1 accent-secondary" name="age_confirm" required="" type="checkbox" value="yes"/ id="woa-tattoo-age-confirm"><span class="text-sm text-on-surface-variant">I confirm I am 18 years of age or older. *</span></label>
-<button class="w-full md:w-auto bg-secondary text-on-secondary px-10 py-4 min-h-[56px] font-label-caps text-label-caps uppercase tracking-widest border-2 border-secondary rounded-sm gold-glow hover:opacity-95 transition-all" type="submit">Send tattoo request</button>
-</form>
 </div>
 <!-- Piercing -->
 <div class="mt-8 hidden" data-woa-service-panel="piercing" hidden="" id="woa-panel-piercing" role="tabpanel">
@@ -48,7 +35,7 @@
 <p style="margin-top:12px"><a style="color:#ffe088;text-decoration:underline" href="/piercing-shop-standards/">Learn about our piercing standards</a></p>
 <div class="mt-6 text-center" style="margin-top:24px;text-align:center">
 <p class="font-body-md" style="margin-bottom:14px;color:#f8e7bb">Choose your piercing, book directly with Katelyn, and secure your appointment through her booking system.</p>
-<a aria-label="Book now with Katelyn Cole" class="gold-glow transition-all inline-flex items-center justify-center px-10 py-4 min-h-[56px] font-label-caps text-label-caps uppercase tracking-widest rounded-sm" data-woa-piercing-booking-start="1" href="https://jim.com/a/katelyn-delano-rose-morg" style="display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:56px;width:100%;max-width:420px;padding:14px 28px;border:1px solid #ffe088;border-radius:8px;background:linear-gradient(135deg,#ffe088,#c5a04f);color:#171511;font-weight:800;letter-spacing:.13em;text-decoration:none;box-shadow:0 0 20px rgba(229,182,75,.52),0 0 36px rgba(229,182,75,.2)">Book Now</a>
+<a aria-label="Book now with Katelyn Cole" class="gold-glow transition-all inline-flex items-center justify-center px-10 py-4 min-h-[56px] font-label-caps text-label-caps uppercase tracking-widest rounded-sm" data-woa-piercing-booking-start="1" data-woa-direct-booking="piercing" href="https://jim.com/a/katelyn-delano-rose-morg" style="display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:56px;width:100%;max-width:420px;padding:14px 28px;border:1px solid #ffe088;border-radius:8px;background:linear-gradient(135deg,#ffe088,#c5a04f);color:#171511;font-weight:800;letter-spacing:.13em;text-decoration:none;box-shadow:0 0 20px rgba(229,182,75,.52),0 0 36px rgba(229,182,75,.2)">Book Now</a>
 </div>
 </aside>
 </div>

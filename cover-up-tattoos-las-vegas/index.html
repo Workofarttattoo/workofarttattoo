@@ -2218,6 +2218,20 @@ t.src=base+"?woa-retry="+Date.now();
       if (link.hasAttribute("data-woa-piercing-booking-start") || (h.indexOf("/appointments") >= 0 && closestPromo(link))) {
         send("piercing_booking_start", persistPiercingAttribution(link));
       }
+      var directService = link.getAttribute("data-woa-direct-booking");
+      if (directService === "tattoo" || directService === "piercing") {
+        var directParams = clickAttribution(base, {
+          service_category: directService,
+          service_type: directService,
+          source_action: "direct_pos_booking_click",
+          artist_name: directService === "tattoo" ? "joshua" : "katelyn",
+          booking_provider: "jim",
+        });
+        send("booking_start", directParams);
+        send("appointment_cta_click", directParams);
+        send("book_click", directParams);
+        return;
+      }
       if (link.hasAttribute("data-woa-katelyn-profile-click")) {
         send("piercing_katelyn_click", attributionParams(assign({ service_type: "piercing" }, base)));
         send("piercing_katelyn_profile_click", attributionParams(assign({ service_type: "piercing", legacy_event: true }, base)));
@@ -2340,7 +2354,7 @@ t.src=base+"?woa-retry="+Date.now();
 
   ["woa-form-tattoo", "woa-form-piercing"].forEach(function (id) {
     var form = document.getElementById(id);
-    if (!form) return;
+    if (!form || form.tagName !== "FORM") return;
     var started = false;
     function markStarted() {
       if (started) return;
