@@ -11,6 +11,18 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = {
+    "fine_line_tattoos_las_vegas_master_authority_guide": (
+        "Fine-Line Tattoos Las Vegas | Teralyn & Joshua Cole",
+        "Book custom fine-line tattoos at Work of Art in Las Vegas. Explore real floral, script and detailed tattoos from Teralyn and Joshua Cole.",
+    ),
+    "realism-tattoos-las-vegas": (
+        "Realism Tattoo Artist Las Vegas | Joshua Cole",
+        "Explore Joshua Cole’s realism tattoos in Las Vegas, including black-and-grey portraits, wildlife and custom sleeves. Request a consultation.",
+    ),
+    "piercing-guide-las-vegas": (
+        "Body & Ear Piercing Las Vegas | Katelyn Cole",
+        "Explore professional ear, nose and body piercing at Work of Art in Las Vegas. Meet Katelyn Cole, view piercing options and request an appointment.",
+    ),
     "cover-up-tattoos-las-vegas": (
         "Cover-Up Tattoos Las Vegas | Real Results & Consultations",
         "See real cover-up tattoo results in Las Vegas. Joshua Cole designs custom solutions for unwanted ink and scars. Send photos to discuss your options.",
@@ -99,7 +111,13 @@ def main() -> None:
             if revised != original:
                 path.write_text(revised, encoding="utf-8")
                 changed += 1
-    print("Applied approved CTR metadata to 10 pages, " + str(changed) + " files updated")
+    for path in (ROOT / "index.html", ROOT / "home_work_of_art_tattoo_piercing" / "code.html"):
+        original = path.read_text(encoding="utf-8")
+        revised = update_head(original, "Tattoo & Piercing Shop Las Vegas | Work of Art", "Custom tattoos, realism, cover-ups and professional piercings at Work of Art on East Tropicana in Las Vegas. Explore our artists and book an appointment.")
+        if revised != original:
+            path.write_text(revised, encoding="utf-8")
+            changed += 1
+    print("Applied CTR metadata to " + str(len(PAGES) + 1) + " pages, " + str(changed) + " files updated")
 
 if __name__ == "__main__":
     main()
