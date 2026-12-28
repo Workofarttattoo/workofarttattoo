@@ -27,6 +27,9 @@ jobs:
       - name: Verify analytics, booking, multimodal, and indexing-link semantics
         run: python3 -m unittest tests/test_analytics_semantics.py tests/test_booking_accessibility.py tests/test_multimodal_schema.py tests/test_indexing_priority_links.py
 
+      - name: Test booking request success and provider failure handling
+        run: node tests/test_booking_submit.js
+
       - name: Prepare generated site
         run: python3 prepare_site_deploy.py
 
@@ -236,6 +239,9 @@ jobs:
                   raw = html.unescape(p.read_text(encoding='utf-8', errors='replace'))
                   if retired_offer.search(raw) or retired_offer.search(BeautifulSoup(raw, 'html.parser').get_text(' ', strip=True)):
                       raise SystemExit(f'Retired $25 piercing offer found in {p}')
+
+          if '/woa-booking-submit.js' not in Path('appointments/index.html').read_text(encoding='utf-8') or not Path('woa-booking-submit.js').is_file():
+              raise SystemExit('Booking submission feedback handler missing')
 
           home = Path('index.html').read_text(encoding='utf-8', errors='replace')
           home_soup = BeautifulSoup(home, 'html.parser')
@@ -486,6 +492,7 @@ jobs:
           critical = {
               '/': 'woa-hero-banner',
               '/appointments/': 'https://formsubmit.co/thewhiteknight702@gmail.com',
+              '/woa-booking-submit.js': 'formsubmit.co/ajax/',
               '/artists/katelyn-cole/': 'Professional',
               '/artists/joshua-cole/': None,
               '/artists/teralyn/': 'Teralyn',
@@ -532,6 +539,8 @@ jobs:
                           failures.append(f'{path} HTTP {status}')
                       if needle and needle.lower() not in body.lower():
                           failures.append(f'{path} missing {needle!r}')
+                      if path == '/appointments/' and '/woa-booking-submit.js' not in body:
+                          failures.append('/appointments/ missing booking submission handler')
                       if path == '/appointments/' and '$25 single-hole piercing' in body.lower():
                           failures.append('/appointments/ still has discontinued piercing offer')
                       if path == '/':

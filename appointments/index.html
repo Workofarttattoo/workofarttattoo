@@ -749,6 +749,7 @@ else if(thanks){try{if(sessionStorage.getItem("woa_booking_pending")==="1"){than
 ["woa-form-tattoo","woa-form-piercing"].forEach(function(id){var form=document.getElementById(id);if(form){form.addEventListener("submit",function(){try{sessionStorage.setItem("woa_booking_pending","1");}catch(e){};});}});
 })();</script>
 <!-- WOA_BOOKING_FORMS_END -->
+<script defer src="/woa-booking-submit.js"></script>
 </section>
 <style data-woa-curated-css="1">
 .woa-curated-portfolio { border-top: 1px solid rgba(68, 71, 72, 0.45); }
