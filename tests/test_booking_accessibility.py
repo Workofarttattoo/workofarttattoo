@@ -15,53 +15,29 @@ FILES = (
     ROOT / "appointments" / "code.html",
     ROOT / "appointments" / "woa-booking-forms.html",
 )
-FORM_IDS = ("woa-form-tattoo",)
+BOOKING_LINKS = {
+    "tattoo": "https://jim.com/a/joshua-hendricks-cole",
+    "piercing": "https://jim.com/a/katelyn-delano-rose-morg",
+}
 
 
 class BookingAccessibilityTests(unittest.TestCase):
-    def test_visible_controls_have_explicit_labels_and_unique_ids(self) -> None:
+    def test_direct_booking_buttons_replace_forms(self) -> None:
         for path in FILES:
             soup = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser")
-            ids: list[str] = []
-            for form_id in FORM_IDS:
-                form = soup.find("form", id=form_id)
-                self.assertIsNotNone(form, f"{path}: missing {form_id}")
-                for control in form.find_all(["input", "select", "textarea"]):
-                    if control.name == "input" and control.get("type", "").lower() == "hidden":
-                        continue
-                    if control.get("name") == "_woa_hp":
-                        continue
-                    control_id = control.get("id")
-                    self.assertTrue(control_id, f"{path}: {form_id} {control.get('name')} missing id")
-                    label = form.find("label", attrs={"for": control_id})
-                    self.assertIsNotNone(
-                        label,
-                        f"{path}: {form_id} {control.get('name')} missing explicit label[for]",
-                    )
-                    ids.append(control_id)
-            self.assertEqual(len(ids), len(set(ids)), f"{path}: duplicate form control ids")
-
-    def test_booking_destinations_are_unchanged(self) -> None:
-        for path in FILES:
-            text = path.read_text(encoding="utf-8")
-            self.assertEqual(
-                text.count('action="https://formsubmit.co/thewhiteknight702@gmail.com"'),
-                1,
-                f"{path}: tattoo booking destination changed",
-            )
-
-
-    def test_piercing_uses_direct_booking_only(self) -> None:
-        for path in FILES:
-            soup = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser")
-            panel = soup.select_one('#woa-panel-piercing')
-            self.assertIsNotNone(panel, str(path))
-            self.assertIsNone(panel.find('form'), str(path))
-            self.assertIsNotNone(panel.select_one('#woa-form-piercing'), str(path))
-            button = panel.select_one('a[data-woa-piercing-booking-start]')
-            self.assertIsNotNone(button, str(path))
-            self.assertEqual(button.get('href'), 'https://jim.com/a/katelyn-delano-rose-morg')
-            self.assertEqual(button.get_text(strip=True), 'Book Now')
+            app = soup.select_one("#woa-booking-app")
+            self.assertIsNotNone(app, str(path))
+            self.assertIsNone(app.find("form"), str(path))
+            for service, url in BOOKING_LINKS.items():
+                panel = app.select_one(f"#woa-panel-{service}")
+                self.assertIsNotNone(panel, str(path))
+                self.assertIsNotNone(panel.select_one(f"#woa-form-{service}"), str(path))
+                button = panel.select_one(f'a[data-woa-direct-booking="{service}"]')
+                self.assertIsNotNone(button, str(path))
+                self.assertEqual(button.get("href"), url)
+                self.assertEqual(button.get_text(strip=True), "Book Now")
+                self.assertTrue(button.get("aria-label"))
+            self.assertIsNotNone(app.select_one('a[href="tel:+17252241240"]'))
 
 
 class HomepageFloatingPromotionTests(unittest.TestCase):

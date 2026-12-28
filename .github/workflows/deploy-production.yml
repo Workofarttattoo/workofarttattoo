@@ -240,9 +240,6 @@ jobs:
                   if retired_offer.search(raw) or retired_offer.search(BeautifulSoup(raw, 'html.parser').get_text(' ', strip=True)):
                       raise SystemExit(f'Retired $25 piercing offer found in {p}')
 
-          if '/woa-booking-submit.js' not in Path('appointments/index.html').read_text(encoding='utf-8') or not Path('woa-booking-submit.js').is_file():
-              raise SystemExit('Booking submission feedback handler missing')
-
           home = Path('index.html').read_text(encoding='utf-8', errors='replace')
           home_soup = BeautifulSoup(home, 'html.parser')
           if home_soup.select_one('a.woa-piercing-float, a[data-woa-sticky-book]'):
@@ -317,17 +314,14 @@ jobs:
               r'https://formsubmit\.co/(?:ajax/)?thewhiteknight702@gmail\.com',
               re.I,
           )
-          appointment_action = 'action="' + allowed_appointment_formsubmit + '"'
           appointments_html = Path('appointments/index.html').read_text(encoding='utf-8', errors='replace')
-          if appointments_html.count(appointment_action) != 1:
-              raise SystemExit('appointments/index.html must post only the tattoo booking form to thewhiteknight702@gmail.com')
           booking_soup = BeautifulSoup(appointments_html, 'html.parser')
-          if not booking_soup.select_one('form#woa-form-tattoo') or booking_soup.select_one('#woa-panel-piercing form'):
-              raise SystemExit('Expected tattoo form and no piercing form')
+          if booking_soup.select_one('#woa-booking-app form'):
+              raise SystemExit('Retired booking form restored')
+          if not booking_soup.select_one('#woa-panel-tattoo a[href="https://jim.com/a/joshua-hendricks-cole"]'):
+              raise SystemExit('Joshua direct booking link missing')
           if not booking_soup.select_one('#woa-panel-piercing a[href="https://jim.com/a/katelyn-delano-rose-morg"]'):
               raise SystemExit('Katelyn direct booking link missing')
-          if 'action="/appointments/booking-mail.php"' in appointments_html or 'action="booking-mail.php"' in appointments_html:
-              raise SystemExit('appointments page posts through booking-mail.php')
           for path in Path('.').rglob('*.html'):
               if any(part in path.parts for part in ('.git', '.github', 'tools', 'audits', 'skipped_upload_build', 'artists_raw')):
                   continue
@@ -494,8 +488,7 @@ jobs:
           expected = os.environ['GITHUB_SHA']
           critical = {
               '/': 'woa-hero-banner',
-              '/appointments/': 'https://formsubmit.co/thewhiteknight702@gmail.com',
-              '/woa-booking-submit.js': 'formsubmit.co/ajax/',
+              '/appointments/': 'https://jim.com/a/joshua-hendricks-cole',
               '/artists/katelyn-cole/': 'Professional',
               '/artists/joshua-cole/': None,
               '/artists/teralyn/': 'Teralyn',
@@ -542,8 +535,6 @@ jobs:
                           failures.append(f'{path} HTTP {status}')
                       if needle and needle.lower() not in body.lower():
                           failures.append(f'{path} missing {needle!r}')
-                      if path == '/appointments/' and '/woa-booking-submit.js' not in body:
-                          failures.append('/appointments/ missing booking submission handler')
                       if path == '/appointments/' and '$25 single-hole piercing' in body.lower():
                           failures.append('/appointments/ still has discontinued piercing offer')
                       if path == '/':
@@ -580,18 +571,13 @@ jobs:
                               if bad.lower() in body.lower():
                                   failures.append(f'/ still has {bad!r}')
                       if path == '/appointments/':
-                          action = 'action="https://formsubmit.co/thewhiteknight702@gmail.com"'
-                          if body.count(action) != 1:
-                              failures.append('/appointments/ tattoo form destination changed or extra booking form restored')
-                          if 'action="/appointments/booking-mail.php"' in body or 'action="booking-mail.php"' in body:
-                              failures.append('/appointments/ posts through booking-mail.php')
-                          if '[Tattoo] Appointment request — Work of Art' not in body:
-                              failures.append('/appointments/ tattoo subject changed')
                           live_booking = BeautifulSoup(body, 'html.parser')
-                          if live_booking.select_one('#woa-panel-piercing form') or not live_booking.select_one('#woa-panel-piercing a[href="https://jim.com/a/katelyn-delano-rose-morg"]'):
-                              failures.append('/appointments/ Katelyn direct booking link missing or retired form restored')
-                          if 'https://www.workofarttattoo.com/appointments/?sent=tattoo' not in body:
-                              failures.append('/appointments/ tattoo redirect changed')
+                          if live_booking.select_one('#woa-booking-app form'):
+                              failures.append('/appointments/ retired booking form restored')
+                          if not live_booking.select_one('#woa-panel-tattoo a[href="https://jim.com/a/joshua-hendricks-cole"]'):
+                              failures.append('/appointments/ Joshua direct booking link missing')
+                          if not live_booking.select_one('#woa-panel-piercing a[href="https://jim.com/a/katelyn-delano-rose-morg"]'):
+                              failures.append('/appointments/ Katelyn direct booking link missing')
                       if path == '/merchandise/':
                           if 'thewhiteknight702@gmail.com' in body or 'kmorgen14@gmail.com' in body:
                               failures.append('/merchandise/ has a personal Gmail')
