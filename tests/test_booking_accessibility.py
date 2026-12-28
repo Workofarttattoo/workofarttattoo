@@ -15,7 +15,7 @@ FILES = (
     ROOT / "appointments" / "code.html",
     ROOT / "appointments" / "woa-booking-forms.html",
 )
-FORM_IDS = ("woa-form-tattoo", "woa-form-piercing")
+FORM_IDS = ("woa-form-tattoo",)
 
 
 class BookingAccessibilityTests(unittest.TestCase):
@@ -46,9 +46,22 @@ class BookingAccessibilityTests(unittest.TestCase):
             text = path.read_text(encoding="utf-8")
             self.assertEqual(
                 text.count('action="https://formsubmit.co/thewhiteknight702@gmail.com"'),
-                2,
-                f"{path}: booking destination changed",
+                1,
+                f"{path}: tattoo booking destination changed",
             )
+
+
+    def test_piercing_uses_direct_booking_only(self) -> None:
+        for path in FILES:
+            soup = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser")
+            panel = soup.select_one('#woa-panel-piercing')
+            self.assertIsNotNone(panel, str(path))
+            self.assertIsNone(panel.find('form'), str(path))
+            self.assertIsNotNone(panel.select_one('#woa-form-piercing'), str(path))
+            button = panel.select_one('a[data-woa-piercing-booking-start]')
+            self.assertIsNotNone(button, str(path))
+            self.assertEqual(button.get('href'), 'https://jim.com/a/katelyn-delano-rose-morg')
+            self.assertEqual(button.get_text(strip=True), 'Book Now')
 
 
 class HomepageFloatingPromotionTests(unittest.TestCase):
