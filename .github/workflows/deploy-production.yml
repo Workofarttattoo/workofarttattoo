@@ -179,6 +179,7 @@ jobs:
               'artists/joshua-cole/index.html',
               'artists/teralyn/index.html',
               'cover-up-tattoos-las-vegas/index.html',
+              'second-chance-ink/index.html',
               'merchandise/index.html',
               'privacy-policy/index.html',
               'terms-of-service/index.html',
@@ -426,6 +427,9 @@ jobs:
           git show origin/gh-pages:artists/katelyn-cole/index.html > /tmp/woa-verify-katelyn.html
           grep -q 'Professional' /tmp/woa-verify-katelyn.html
           git cat-file -e origin/gh-pages:cover-up-tattoos-las-vegas/index.html
+          git show origin/gh-pages:second-chance-ink/index.html > /tmp/woa-verify-second-chance.html
+          grep -q 'Two donated sessions completed' /tmp/woa-verify-second-chance.html
+          grep -q 'press-and-sponsorship' /tmp/woa-verify-second-chance.html
           git show origin/gh-pages:merchandise/index.html > /tmp/woa-verify-merch.html
           grep -Eiq 'Merchandise|Original art' /tmp/woa-verify-merch.html
           grep -q 'Email us now' /tmp/woa-verify-merch.html
@@ -459,6 +463,9 @@ jobs:
               '/artists/joshua-cole/': None,
               '/artists/teralyn/': 'Teralyn',
               '/cover-up-tattoos-las-vegas/': None,
+              '/second-chance-ink/': 'Two donated sessions completed',
+              '/piercing-guide-las-vegas/': 'Katelyn Cole',
+              '/piercing-specials-las-vegas/': None,
               '/merchandise/': 'Merchandise',
               '/privacy-policy/': 'Privacy',
               '/terms-of-service/': 'Terms',
