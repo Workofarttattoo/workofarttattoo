@@ -218,6 +218,25 @@ jobs:
               if '/' + geo_slug + '/' not in crawl_body:
                   raise SystemExit(crawl_name + ' no longer points at the GEO hub')
 
+          # The discontinued $25 piercing offer must not reappear in generated pages.
+          import html
+          import re
+          import xml.etree.ElementTree as ET
+          retired_offer = re.compile(r'(?:\$\s*25(?:\.00)?(?![\d.])\s*(?:single[- ]hole\s+)?pierc|pierc(?:ing|ings)[^\n<>]{0,35}\$\s*25(?:\.00)?(?![\d.]))', re.I)
+          sitemap = ET.parse('sitemap.xml')
+          offer_paths = {Path('appointments/code.html'), Path('appointments/index.html'), Path('index.html')}
+          for loc in sitemap.iter():
+              if loc.tag.rsplit('}', 1)[-1] != 'loc' or not loc.text:
+                  continue
+              url = urlsplit(loc.text)
+              if url.path.endswith('/'):
+                  offer_paths.add(Path(url.path.lstrip('/')) / 'index.html')
+          for p in sorted(offer_paths):
+              if p.is_file():
+                  raw = html.unescape(p.read_text(encoding='utf-8', errors='replace'))
+                  if retired_offer.search(raw) or retired_offer.search(BeautifulSoup(raw, 'html.parser').get_text(' ', strip=True)):
+                      raise SystemExit(f'Retired $25 piercing offer found in {p}')
+
           home = Path('index.html').read_text(encoding='utf-8', errors='replace')
           home_soup = BeautifulSoup(home, 'html.parser')
           if home_soup.select_one('a.woa-piercing-float, a[data-woa-sticky-book]'):
@@ -513,6 +532,8 @@ jobs:
                           failures.append(f'{path} HTTP {status}')
                       if needle and needle.lower() not in body.lower():
                           failures.append(f'{path} missing {needle!r}')
+                      if path == '/appointments/' and '$25 single-hole piercing' in body.lower():
+                          failures.append('/appointments/ still has discontinued piercing offer')
                       if path == '/':
                           live_home = BeautifulSoup(body, 'html.parser')
                           if live_home.select_one('a.woa-piercing-float, a[data-woa-sticky-book]'):
