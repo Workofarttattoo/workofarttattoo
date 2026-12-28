@@ -662,7 +662,7 @@ html.woa-mnav-lock body {
 <!-- WOA_BOOKING_FORMS_START -->
 <div class="rounded-lg border border-outline-variant bg-surface-container-high/80 p-6 md:p-10 mt-10" id="woa-booking-app">
 <p class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Request an appointment</p>
-<p class="font-body-md text-on-surface-variant mt-2">Choose <strong class="text-on-surface">Tattoo</strong> or <strong class="text-on-surface">Piercing</strong> — your request emails our team at <a class="text-secondary underline hover:no-underline" href="#" data-woa-email-us="1">Email us now</a>.</p>
+<p class="font-body-md text-on-surface-variant mt-2">Choose <strong class="text-on-surface">Tattoo</strong> or <strong class="text-on-surface">Piercing</strong> — send a tattoo request or book a piercing directly with Katelyn.</p>
 <div class="hidden mt-4 rounded-sm border border-secondary/40 bg-secondary/10 px-4 py-3 text-sm text-on-surface" id="woa-booking-thanks" role="status"></div>
 <div aria-label="Service type" class="flex flex-wrap gap-3 mt-6" role="tablist">
 <button aria-selected="true" class="px-6 py-3 min-h-[48px] font-label-caps text-label-caps uppercase tracking-widest border-2 rounded-sm transition-all bg-secondary text-on-secondary border-secondary" data-woa-service-tab="tattoo" role="tab" type="button">Tattoo</button>
@@ -699,7 +699,7 @@ html.woa-mnav-lock body {
 </div>
 <!-- Piercing -->
 <div class="mt-8 hidden" data-woa-service-panel="piercing" hidden="" id="woa-panel-piercing" role="tabpanel">
-<form action="https://formsubmit.co/thewhiteknight702@gmail.com" class="space-y-5" id="woa-form-piercing" method="POST">
+<div class="space-y-5" id="woa-form-piercing" style="scroll-margin-top:104px">
 <aside aria-labelledby="woa-piercing-quality-heading" style="margin:0 0 24px;padding:22px;border:1px solid #c5a04f;border-radius:10px;background:#171511;color:#f8e7bb;line-height:1.6">
 <p style="color:#ffe088;font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase">Our piercing quality promise</p>
 <h2 id="woa-piercing-quality-heading" style="font-size:1.5rem;font-weight:700;margin:6px 0 12px">Affordable by design. Never by cutting corners.</h2>
@@ -707,30 +707,12 @@ html.woa-mnav-lock body {
 <ul style="list-style:disc;padding-left:1.4rem;margin:12px 0"><li>Quality G23 titanium starter jewelry included in the piercing price.</li><li>Pre-sterilized jewelry and a commitment to professional hygiene and industry standards.</li><li>Jewelry selected for your anatomy and piercing placement.</li></ul>
 <p>We cut costs, not corners. Ask your piercer about jewelry materials, sizing and sterilization before your appointment.</p>
 <p style="margin-top:12px"><a style="color:#ffe088;text-decoration:underline" href="/piercing-shop-standards/">Learn about our piercing standards</a></p>
+<div class="mt-6 text-center" style="margin-top:24px;text-align:center">
+<p class="font-body-md" style="margin-bottom:14px;color:#f8e7bb">Choose your piercing, book directly with Katelyn, and secure your appointment through her booking system.</p>
+<a aria-label="Book now with Katelyn Cole" class="gold-glow transition-all inline-flex items-center justify-center px-10 py-4 min-h-[56px] font-label-caps text-label-caps uppercase tracking-widest rounded-sm" data-woa-piercing-booking-start="1" href="https://jim.com/a/katelyn-delano-rose-morg" style="display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:56px;width:100%;max-width:420px;padding:14px 28px;border:1px solid #ffe088;border-radius:8px;background:linear-gradient(135deg,#ffe088,#c5a04f);color:#171511;font-weight:800;letter-spacing:.13em;text-decoration:none;box-shadow:0 0 20px rgba(229,182,75,.52),0 0 36px rgba(229,182,75,.2)">Book Now</a>
+</div>
 </aside>
-
-<input name="_subject" type="hidden" value="[Piercing] Appointment request — Work of Art"/>
-<input name="_captcha" type="hidden" value="false"/>
-<input name="_template" type="hidden" value="table"/>
-<input name="_next" type="hidden" value="https://www.workofarttattoo.com/appointments/?sent=piercing"/>
-<input name="service_type" type="hidden" value="piercing"/>
-<input autocomplete="off" class="hidden" name="_woa_hp" tabindex="-1" type="text"/>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-<label class="block space-y-2"><span class="font-label-caps text-[11px] uppercase tracking-widest text-on-surface-variant">Full name *</span><input class="w-full bg-background border border-outline-variant px-4 py-3 text-on-surface rounded-sm focus:border-secondary outline-none" name="full_name" required="" type="text"/></label>
-<label class="block space-y-2"><span class="font-label-caps text-[11px] uppercase tracking-widest text-on-surface-variant">Email *</span><input class="w-full bg-background border border-outline-variant px-4 py-3 text-on-surface rounded-sm focus:border-secondary outline-none" name="email" required="" type="email"/></label>
-<label class="block space-y-2"><span class="font-label-caps text-[11px] uppercase tracking-widest text-on-surface-variant">Phone *</span><input class="w-full bg-background border border-outline-variant px-4 py-3 text-on-surface rounded-sm focus:border-secondary outline-none" name="phone" required="" type="tel"/></label>
-<label class="block space-y-2"><span class="font-label-caps text-[11px] uppercase tracking-widest text-on-surface-variant">Preferred contact</span><select class="w-full bg-background border border-outline-variant px-4 py-3 text-on-surface rounded-sm focus:border-secondary outline-none" name="preferred_contact"><option value="phone">Phone</option><option value="text">Text</option><option value="email">Email</option></select></label>
 </div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-<label class="block space-y-2"><span class="font-label-caps text-[11px] uppercase tracking-widest text-on-surface-variant">Piercing type *</span><select class="w-full bg-background border border-outline-variant px-4 py-3 text-on-surface rounded-sm focus:border-secondary outline-none" name="piercing_type" required=""><option value="ear">Ear (lobe, helix, conch, etc.)</option><option value="nose">Nose</option><option value="nostril-septum">Nostril / septum</option><option value="body">Body piercing</option><option value="multiple">Multiple piercings</option><option value="consultation">Consultation only</option></select></label>
-<label class="block space-y-2"><span class="font-label-caps text-[11px] uppercase tracking-widest text-on-surface-variant">Jewelry interest</span><select class="w-full bg-background border border-outline-variant px-4 py-3 text-on-surface rounded-sm focus:border-secondary outline-none" name="jewelry_interest"><option value="standard studio jewelry">Standard studio jewelry</option><option value="premium upgrade">Premium titanium upgrade</option><option value="bring own">Bringing my own jewelry (consult first)</option><option value="not sure">Not sure yet</option></select></label>
-<label class="block space-y-2"><span class="font-label-caps text-[11px] uppercase tracking-widest text-on-surface-variant">First piercing?</span><select class="w-full bg-background border border-outline-variant px-4 py-3 text-on-surface rounded-sm focus:border-secondary outline-none" name="first_piercing"><option value="yes">Yes — first time</option><option value="no">No — I have others</option></select></label>
-<label class="block space-y-2"><span class="font-label-caps text-[11px] uppercase tracking-widest text-on-surface-variant">Preferred piercer</span><select class="w-full bg-background border border-outline-variant px-4 py-3 text-on-surface rounded-sm focus:border-secondary outline-none" name="preferred_piercer"><option value="Katelyn Cole">Katelyn Cole</option><option value="no preference">No preference</option></select></label>
-</div>
-<label class="block space-y-2"><span class="font-label-caps text-[11px] uppercase tracking-widest text-on-surface-variant">Notes *</span><textarea class="w-full bg-background border border-outline-variant px-4 py-3 text-on-surface rounded-sm focus:border-secondary outline-none min-h-[120px]" name="piercing_notes" required=""></textarea></label>
-<label class="flex items-start gap-3 cursor-pointer"><input class="mt-1 accent-secondary" name="age_confirm" required="" type="checkbox" value="yes"/><span class="text-sm text-on-surface-variant">I confirm I am 18 years of age or older. *</span></label>
-<button class="w-full md:w-auto bg-secondary text-on-secondary px-10 py-4 min-h-[56px] font-label-caps text-label-caps uppercase tracking-widest border-2 border-secondary rounded-sm gold-glow hover:opacity-95 transition-all" type="submit">Send piercing request</button>
-</form>
 </div>
 <p class="text-xs text-on-surface-variant mt-6 pt-4 border-t border-outline-variant/30">Prefer to talk now? Call <a class="text-secondary" href="tel:+17252241240">(725) 224-1240</a>. Walk-ins welcome when artists are available.</p>
 </div>
@@ -746,7 +728,7 @@ var q=location.search||"";var thanks=document.getElementById("woa-booking-thanks
 var confirmed=(q.indexOf("sent=tattoo")>=0||q.indexOf("sent=piercing")>=0);
 if(thanks&&confirmed){thanks.hidden=false;thanks.classList.remove("hidden");thanks.textContent="Your request was submitted. Our team will review it and reply shortly. This is a request, not a confirmed appointment.";if(q.indexOf("sent=piercing")>=0)show("piercing");try{sessionStorage.removeItem("woa_booking_pending");}catch(e){}}
 else if(thanks){try{if(sessionStorage.getItem("woa_booking_pending")==="1"){thanks.hidden=false;thanks.classList.remove("hidden");thanks.setAttribute("role","alert");thanks.textContent="We could not confirm that your request was submitted. Please try again or contact the studio directly.";sessionStorage.removeItem("woa_booking_pending");}}catch(e){}}
-["woa-form-tattoo","woa-form-piercing"].forEach(function(id){var form=document.getElementById(id);if(form){form.addEventListener("submit",function(){try{sessionStorage.setItem("woa_booking_pending","1");}catch(e){};});}});
+["woa-form-tattoo"].forEach(function(id){var form=document.getElementById(id);if(form){form.addEventListener("submit",function(){try{sessionStorage.setItem("woa_booking_pending","1");}catch(e){};});}});
 })();</script>
 <!-- WOA_BOOKING_FORMS_END -->
 <script defer src="/woa-booking-submit.js"></script>
