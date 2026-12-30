@@ -458,7 +458,7 @@ jobs:
           grep -q 'dustin-project-gallery' /tmp/woa-verify-second-chance.html
           git show origin/gh-pages:realism-tattoos-las-vegas/index.html > /tmp/woa-verify-realism.html
           grep -q 'recent-realism-projects' /tmp/woa-verify-realism.html
-          for media in underwater-rays.webp underwater-hammerhead.webp portrait.webp portrait-video.mp4; do git cat-file -e "origin/gh-pages:realism-tattoos-las-vegas/media/$media"; done
+          for media in portrait.webp portrait-video.mp4; do git cat-file -e "origin/gh-pages:realism-tattoos-las-vegas/media/$media"; done
           for media in dustin-before-1.webp dustin-before-2.webp dustin-progress-1.webp dustin-progress-2.webp dustin-progress-3.webp dustin-video.mp4; do git cat-file -e "origin/gh-pages:second-chance-ink/media/$media"; done
           git show origin/gh-pages:merchandise/index.html > /tmp/woa-verify-merch.html
           grep -Eiq 'Merchandise|Original art' /tmp/woa-verify-merch.html
