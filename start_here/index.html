@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 
 <html class="dark" lang="en"><head>
+<script defer src="/woa-openai-ads.js"></script>
 <link href="https://www.workofarttattoo.com/llms.txt" rel="describedby"/>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -1032,8 +1033,12 @@ Pick the situation closest to yours — or jump straight to booking. Each path l
     }).then(function (res) {
       if (!res.ok) throw new Error("formsubmit");
       return res.json();
-    }).then(function () {
+    }).then(function (result) {
       succeed();
+      // Measure only a confirmed lead, not the submit click or a local preview.
+      if (result && (result.success === true || result.success === "true") && window.__woaOpenAIAds) {
+        window.__woaOpenAIAds.leadCreated();
+      }
     }).catch(function () {
       fail();
     });
