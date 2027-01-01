@@ -18,7 +18,7 @@ GEO_SLUG = "geo_hub_ai_source_of_truth_work_of_art"
 
 # Utility / legal pages — noindex, excluded from XML sitemap
 NOINDEX_SITEMAP_SLUGS: frozenset[str] = frozenset(
-    {"privacy-policy", "terms-of-service", "image-license"}
+    {"privacy-policy", "terms-of-service", "image-license", "flash_art_deals_under_100"}
 )
 
 _CANONICAL_TAG_RE = re.compile(

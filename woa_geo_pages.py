@@ -126,7 +126,6 @@ GEO_PAGES: tuple[GeoPage, ...] = (
         drive_time="Near the UNLV and Tropicana corridor; timing varies with campus and event traffic",
         related_guides=(
             ("Paradise guide", "/tattoo_shop_paradise_nevada/"),
-            ("Flash tattoos", "/flash_art_deals_under_100/"),
             ("Teralyn portfolio", "/artists/teralyn/"),
             ("Piercing guide", "/piercing-guide-las-vegas/"),
             ("Appointments", "/appointments/"),

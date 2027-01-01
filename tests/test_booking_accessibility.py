@@ -35,9 +35,10 @@ class BookingAccessibilityTests(unittest.TestCase):
                 button = panel.select_one(f'a[data-woa-direct-booking="{service}"]')
                 self.assertIsNotNone(button, str(path))
                 self.assertEqual(button.get("href"), url)
-                self.assertEqual(button.get_text(strip=True), "Book Now")
+                self.assertEqual(button.get_text(strip=True), {"tattoo": "Book Tattoo Session", "piercing": "Book Piercing with Katie"}[service])
                 self.assertTrue(button.get("aria-label"))
             self.assertIsNotNone(app.select_one('a[href="tel:+17252241240"]'))
+            self.assertIsNotNone(app.select_one('#woa-panel-tattoo a[href="sms:+17252241240"]'))
 
 
 class HomepageFloatingPromotionTests(unittest.TestCase):

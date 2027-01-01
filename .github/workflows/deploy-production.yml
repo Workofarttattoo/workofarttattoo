@@ -170,6 +170,11 @@ jobs:
       - name: Install recent realism portfolio media
         run: python3 tools/install_recent_realism_media.py
 
+      - name: Preserve and verify December owner corrections
+        run: |
+          python3 tools/preserve_owner_corrections.py
+          python3 tools/preserve_owner_corrections.py --verify
+
       - name: Audit final production tree
         run: |
           python3 - <<'PY'
