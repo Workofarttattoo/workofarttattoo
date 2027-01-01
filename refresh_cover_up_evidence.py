@@ -13,6 +13,36 @@ CANON = f"https://www.workofarttattoo.com/{CANONICAL_SLUG}/"
 MARKER = 'data-woa-coverup-evidence="2026-08"'
 
 IMAGES = {
+    "name_before": {
+        "slug": "upper-arm-name-before",
+        "width": 1152,
+        "height": 1536,
+        "alt": "Faded script name above the elbow before the upper-arm cover-up",
+    },
+    "hummingbird": {
+        "slug": "hummingbird-sunflowers-name-cover-up",
+        "width": 1152,
+        "height": 1536,
+        "alt": "Green and orange hummingbird on a flowering branch between two sunflowers",
+    },
+    "hummingbird_side": {
+        "slug": "hummingbird-name-cover-up-side",
+        "width": 1152,
+        "height": 1536,
+        "alt": "Side view of the hummingbird and the dark branch covering the old lettering",
+    },
+    "wrist_before": {
+        "slug": "faded-wrist-tattoo-before",
+        "width": 1152,
+        "height": 1536,
+        "alt": "Small faded crescent and dots on the wrist before the butterfly cover-up",
+    },
+    "butterfly": {
+        "slug": "butterfly-heartbeat-wrist-cover-up",
+        "width": 1152,
+        "height": 1536,
+        "alt": "Blue and violet butterfly with pink flowers on the wrist and a heartbeat line leading to a heart on the hand",
+    },
     "hero": {
         "slug": "large-scale-arm-rework-praying-hands-rose-las-vegas",
         "width": 1200,
@@ -107,6 +137,41 @@ def ensure_assets() -> None:
         raise SystemExit("Missing cover-up evidence assets:\n- " + "\n- ".join(missing))
 
 
+def comparison_photo(key: str, caption: str, *, wide_mobile: bool = False) -> str:
+    layout = "col-span-2 md:col-span-1" if wide_mobile else ""
+    sizes = "(min-width: 1200px) 310px, (min-width: 768px) 30vw, " + ("100vw" if wide_mobile else "50vw")
+    full = f'/{CANONICAL_SLUG}/{IMAGES[key]["slug"]}.jpg'
+    return f"""<figure class="min-w-0 {layout}">
+<a href="{full}" class="block cursor-zoom-in focus-visible:outline-secondary">{picture(key, "w-full h-auto", sizes=sizes)}</a>
+<figcaption class="mt-2 font-body-md text-sm text-on-surface-variant">{caption}</figcaption>
+</figure>"""
+
+
+def color_cover_ups() -> str:
+    return f"""<article id="hummingbird-cover-up" class="scroll-mt-28 space-y-5 border border-outline-variant bg-surface p-4 md:p-8">
+<header class="max-w-3xl space-y-3">
+<p class="font-label-caps text-[11px] uppercase tracking-widest text-secondary">Upper arm · Name cover-up</p>
+<h3 class="font-headline-md text-on-surface text-2xl md:text-3xl">Hummingbird &amp; Sunflowers</h3>
+<p class="font-body-md text-on-surface-variant leading-relaxed">Joshua placed the branch along the old name. The dark grain of the wood covers the lettering, leaving room for bright sunflower petals and a green hummingbird above it.</p>
+</header>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-5">
+{comparison_photo("name_before", "Before · Name")}
+{comparison_photo("hummingbird", "After · Fresh tattoo")}
+{comparison_photo("hummingbird_side", "After · Side view", wide_mobile=True)}
+</div>
+</article>
+
+<article id="butterfly-cover-up" class="scroll-mt-28 grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-5 border border-outline-variant bg-surface p-4 md:p-8">
+<header class="col-span-2 md:col-span-1 self-center space-y-3 mb-2">
+<p class="font-label-caps text-[11px] uppercase tracking-widest text-secondary">Wrist &amp; hand · Cover-up</p>
+<h3 class="font-headline-md text-on-surface text-2xl md:text-3xl">Butterfly &amp; Heartbeat</h3>
+<p class="font-body-md text-on-surface-variant leading-relaxed">A blue and violet butterfly covers the faded wrist tattoo. A heartbeat line runs through the pink blossoms to a heart on the back of the hand.</p>
+</header>
+{comparison_photo("wrist_before", "Before · Wrist")}
+{comparison_photo("butterfly", "After · Fresh tattoo")}
+</article>"""
+
+
 def evidence_sections() -> str:
     gallery = [
         ("wing", "Dark Pigment / Black-and-Grey Rework", "Heavy value areas need a design that controls contrast, not a promise that every old mark can vanish."),
@@ -135,6 +200,8 @@ def evidence_sections() -> str:
 <h2 class="font-headline-lg text-headline-lg text-on-surface">Real Cover-Ups &amp; Tattoo Reworks by Joshua Cole</h2>
 <p class="font-body-lg text-on-surface-variant leading-relaxed">Cover-ups are not about putting something darker on top of an old tattoo. The new design has to use shape, value, movement, texture, and placement to control what the eye sees.</p>
 </div>
+
+{color_cover_ups()}
 
 <article class="grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-8 items-center border border-outline-variant bg-surface p-5 md:p-8">
 <div class="bg-surface-container">{picture("floral", "w-full h-auto object-contain", sizes="(min-width: 1024px) 45vw, 100vw")}</div>

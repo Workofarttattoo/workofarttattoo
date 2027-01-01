@@ -8,6 +8,7 @@ import shutil
 import subprocess
 from pathlib import Path
 
+from refresh_cover_up_evidence import CANONICAL_SLUG as COVER_UP_SLUG, picture as cover_up_picture
 from woa_studio_media_manifest import (
     MediaCategory,
     MediaItem,
@@ -110,10 +111,24 @@ def gallery_cell(item: MediaItem) -> str:
 </figure>"""
 
 
+def cover_up_cells() -> str:
+    return "\n".join(
+        f"""<a href="/{COVER_UP_SLUG}/#{key}-cover-up" class="block border border-outline-variant/30 hover:border-secondary transition-colors bg-surface">
+<figure>
+{cover_up_picture(key, "w-full h-auto", sizes="(min-width: 1024px) 270px, (min-width: 768px) 33vw, 50vw")}
+<figcaption class="p-3 font-body-md text-sm text-on-surface">{title}<span class="block mt-2 text-secondary underline">See before &amp; after</span></figcaption>
+</figure>
+</a>"""
+        for key, title in (("hummingbird", "Hummingbird name cover-up"), ("butterfly", "Butterfly wrist cover-up"))
+    )
+
+
 def section_block(cat: MediaCategory, heading: str, blurb: str, anchor: str, items: list[MediaItem]) -> str:
     if not items:
         return ""
     cells = "".join(gallery_cell(i) for i in items)
+    if cat == MediaCategory.JOSHUA_TATTOO:
+        cells = cover_up_cells() + "\n" + cells
     return f"""
 <section class="py-section-gap px-margin-mobile md:px-margin-desktop bg-background scroll-mt-24" id="{anchor}">
 <div class="max-w-6xl mx-auto space-y-8">
