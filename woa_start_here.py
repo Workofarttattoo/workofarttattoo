@@ -113,7 +113,6 @@ START_HERE_PATHS: tuple[StartHerePath, ...] = (
         primary_label="Tattoo pricing in Las Vegas",
         primary_href="/how_much_do_tattoos_cost_in_las_vegas_authority_guide/",
         links=(
-            ("Flash under $100", "/flash_art_deals_under_100/"),
             ("Walk-in availability", "/walk-in-tattoos-las-vegas/"),
             ("Book a consult", "/appointments/"),
         ),

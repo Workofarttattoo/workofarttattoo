@@ -7,6 +7,13 @@ def add_gallery(path):
     if not path.exists():
         raise SystemExit(f'Missing realism page: {path}')
     html = path.read_text(encoding='utf-8')
+    if 'id="recent-realism-projects"' in html:
+        # Replace previous gallery content so removed artwork cannot survive a rebuild.
+        html, count = re.subn(r'<section\b[^>]*\bid="recent-realism-projects"[^>]*>[\s\S]*?</section>', lambda _: GALLERY, html, count=1, flags=re.I)
+        if count != 1:
+            raise SystemExit(f"Could not locate existing recent realism section in {path}")
+        path.write_text(html, encoding="utf-8")
+        return
     if 'id="recent-realism-projects"' not in html:
         anchor = re.search(r'<h2\b[^>]*>\s*Realism Tattoo Designs\s*&amp;\s*Ideas\s*</h2>', html, re.I)
         if not anchor:
@@ -17,7 +24,12 @@ for name in ('index.html', 'code.html'):
     add_gallery(Path('realism-tattoos-las-vegas') / name)
 home = Path('index.html')
 html = home.read_text(encoding='utf-8')
-if '/realism-tattoos-las-vegas/#recent-realism-projects' not in html:
+if '/realism-tattoos-las-vegas/#recent-realism-projects' in html:
+    html, count = re.subn(r'<p\b[^>]*>\s*<a\b[^>]*href="/realism-tattoos-las-vegas/#recent-realism-projects"[^>]*>[\s\S]*?</a>\s*</p>', lambda _: LINK, html, count=1, flags=re.I)
+    if count != 1:
+        raise SystemExit("Could not locate existing recent realism portfolio link")
+    home.write_text(html, encoding="utf-8")
+else:
     anchor = re.search(r'<section\b[^>]*\bid="portfolio"[^>]*>', html, re.I)
     if not anchor:
         raise SystemExit('Missing homepage portfolio')
